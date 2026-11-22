@@ -8,8 +8,8 @@ Perform an antidiffusive correction stage with constant element-wise blending co
 posteriori IDP limiter [`SubcellLimiterIDP`](@ref) called with [`VolumeIntegralSubcellLimiting`](@ref).
 
 Depending on the choice of alpha the limiter can be set to:
-- `alpha_ref = 0.0` pure FV
-- `alpha_ref = 1.0` pure DG
+- `alpha_ref = 1.0` pure FV
+- `alpha_ref = 0.0` pure DG
 - `alpha_ref = x.x` constant element-wise blending
 - `alpha_ref = nothing` (default) element-wise blending with the maximum of the node-wise blending factors`
 

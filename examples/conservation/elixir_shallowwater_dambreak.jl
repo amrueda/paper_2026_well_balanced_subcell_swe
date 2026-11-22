@@ -21,8 +21,8 @@ include("../well_balanced/random_limiter.jl")
 # in y.
 #
 # The parameter `scheme` selects the volume integral:
-# - `"dg"`          pure DGSEM flux differencing (α = 1)
-# - `"fv"`          pure first-order LGL subcell FV (α = 0)
+# - `"dg"`          pure DGSEM flux differencing (α = 0)
+# - `"fv"`          pure first-order LGL subcell FV (α = 1)
 # - `"elementwise"` element-wise blending (maximum node-wise blending factor per element)
 # - `"nodewise"`    node-wise blending
 #
