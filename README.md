@@ -32,19 +32,19 @@ use the implementations provided here, please **also** cite this repository as
 
 ## Abstract
 
-High-order discontinuous Galerkin (DG) methods equipped with subcell finite-volume (FV) limiters provide an efficient framework for the simulation of nonlinear hyperbolic balance laws featuring shocks and complex flow structures.
+High-order discontinuous Galerkin (DG) methods equipped with subcell finite-volume (FV) limiters provide an efficient framework for the simulation of nonlinear hyperbolic balance laws featuring shocks and complex flow structures. 
 However, for systems with non-conservative terms, the design of hybrid DG/FV schemes that simultaneously guarantee high-order accuracy for smooth solutions, robustness, and well-balancedness remains challenging.
 In particular, for the shallow water equations with variable bottom topography, standard flux-differencing formulations combined with node-wise subcell limiting generally destroy the well-balanced property, even if both the underlying DG and FV discretizations are individually well-balanced.
 
-In this work, we propose a novel flux-differencing formulation for non-conservative systems that enables node-wise subcell limiting while preserving well-balanced steady states exactly.
-The key idea is to construct staggered DG fluxes whose non-conservative contributions are expressed in local-times-jump form and vanish individually at equilibrium.
-To achieve this structure, we introduce a suitable reformulation of the shallow water equations in which the source term is proportional to the gradient of the total water height.
+In this work, we propose a novel flux-differencing formulation for non-conservative systems that enables node-wise subcell limiting while exactly preserving equilibrium states, in particular the lake-at-rest steady state of the shallow water equations.
+The key idea is to construct staggered DG fluxes whose non-conservative contributions are expressed in local-times-jump form and vanish individually at equilibrium. 
+To achieve this structure, we introduce a suitable reformulation of the shallow water equations in which the source term is proportional to the gradient of the total water height. 
 This reformulation allows the design of staggered fluxes that preserve equilibrium locally at the node level, thereby making arbitrary nodal blending with low-order FV fluxes admissible.
 
-The resulting hybrid DG/FV method is high-order accurate, robust, and exactly well-balanced under node-wise limiting.
+The resulting hybrid DG/FV method is high-order accurate, robust, and exactly well-balanced for the lake-at-rest steady state, at the cost of losing momentum conservation when node-wise limiting is used.
 Numerical experiments, including challenging two-dimensional dam-break configurations with wet/dry fronts and complex obstacle interactions, demonstrate the improved stability and accuracy of the proposed approach compared to existing subcell limiting strategies.
 
-Although this work focuses on the shallow water equations, the well-balanced hybrid DG/FV methods developed here are applicable to a broader class of nonlinear systems of balance laws, provided that certain requirements are satisfied in the discretization of the non-conservative terms.
+Although this work focuses on the shallow water equations, the well-balanced hybrid DG/FV methods developed here are applicable to a broader class of nonlinear systems of balance laws, provided certain requirements are satisfied in the discretization of the non-conservative terms.
 
 ## Numerical experiments
 
